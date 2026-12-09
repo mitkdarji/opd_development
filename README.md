@@ -3,6 +3,22 @@
 Patient Registration → Appointment Booking → Consultation Summary.
 Stack: Spring Boot 3 + JPA + MySQL (backend), Angular 18 standalone components (frontend).
 
+## About
+
+A small, demo-ready Outpatient Department (OPD) module built as a Java Developer Intern assignment. It covers the core OPD flow end to end:
+
+- **Patient registration** – add patients (name, gender, age, phone), list them, and search by name or phone.
+- **Appointment booking** – book a patient with a doctor for a date/time and view today's appointments.
+- **Doctor consultation** – record vitals (blood pressure, temperature) and notes, mark the consultation complete, and view a patient's completed consultations.
+
+| Layer | Technology |
+|---|---|
+| Backend | Java 17+, Spring Boot 3.4, Spring Data JPA, Bean Validation |
+| Database | MySQL |
+| Frontend | Angular 18 (standalone components, routing, HttpClient) |
+
+Out of scope (optional in the brief): login/RBAC and reports.
+
 ## MySQL setup (one time)
 
 Log in to MySQL as an admin and create a database user for the app (choose your own password, or leave it empty for a local demo):
