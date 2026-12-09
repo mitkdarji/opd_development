@@ -15,7 +15,7 @@ import { errMsg } from '../services/api.service';
       <form #f="ngForm" (ngSubmit)="submit()" style="flex-direction:column;align-items:stretch">
         <label>Username <input name="u" [(ngModel)]="username" required autocomplete="username"></label>
         <label>Password <input name="p" type="password" [(ngModel)]="password" required autocomplete="current-password"></label>
-        <button [disabled]="f.invalid">Sign in</button>
+        <button [disabled]="f.invalid" style="margin-top:4px">Sign in</button>
       </form>
       <div class="msg demo">
         <b>Demo login (for testing)</b><br>

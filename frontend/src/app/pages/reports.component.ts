@@ -34,7 +34,7 @@ import { ReportSummary } from '../models/models';
           @for (d of r.last7Days; track d.date) {
             <tr>
               <td>{{ d.date }}</td><td>{{ d.appointments }}</td>
-              <td><div class="bar" [style.width.px]="d.appointments * 24"></div></td>
+              <td>@if (d.appointments > 0) { <div class="bar" [style.width.px]="d.appointments * 24"></div> }</td>
             </tr>
           }
         </table>
