@@ -8,7 +8,7 @@ import { AuthService } from './services/auth.service';
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   template: `
     <nav>
-      <span class="brand">OPD</span>
+      <span class="brand">OPD Clinic</span>
       @if (auth.loggedIn) {
         <a routerLink="/patients" routerLinkActive="active">Patients</a>
         <a routerLink="/appointments" routerLinkActive="active">Appointments</a>
