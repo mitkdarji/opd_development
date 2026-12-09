@@ -9,7 +9,7 @@ import { errMsg } from '../services/api.service';
   standalone: true,
   imports: [FormsModule],
   template: `
-    <div class="card" style="max-width:380px;margin:60px auto">
+    <div class="card" style="max-width:340px;margin:50px auto">
       <h2>Login</h2>
       @if (err) { <div class="msg err">{{ err }}</div> }
       <form #f="ngForm" (ngSubmit)="submit()" style="flex-direction:column;align-items:stretch">

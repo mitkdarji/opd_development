@@ -1,33 +1,41 @@
 * { box-sizing: border-box; }
-body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
-nav { background: #0b5ed7; padding: 0 24px; display: flex; gap: 8px; align-items: center; }
-nav .brand { color: #fff; font-weight: 700; margin-right: 24px; }
-nav a { color: #dbe7ff; text-decoration: none; padding: 14px 12px; }
-nav a.active { color: #fff; border-bottom: 3px solid #fff; }
-main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
-.card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-h2 { margin-top: 0; }
-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
-label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; }
-input, select, textarea { padding: 8px; border: 1px solid #bbb; border-radius: 4px; font-size: 14px; }
-button { padding: 9px 16px; background: #0b5ed7; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
-button:disabled { background: #9db8e8; cursor: not-allowed; }
-button.secondary { background: #6c757d; }
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e3e3e3; }
-.msg { padding: 8px 12px; border-radius: 4px; margin-bottom: 12px; }
-.msg.ok { background: #d1e7dd; }
-.msg.err { background: #f8d7da; }
-.badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; }
-.badge.BOOKED { background: #fff3cd; }
-.badge.COMPLETED { background: #d1e7dd; }
-.muted { color: #777; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 14px; margin: 0; background: #fff; color: #222; }
+
+nav { background: #2f3b4c; padding: 0 20px; display: flex; gap: 4px; align-items: center; }
+nav .brand { color: #fff; font-weight: bold; margin-right: 20px; }
+nav a { color: #ccd3dd; text-decoration: none; padding: 12px 10px; }
+nav a.active { color: #fff; background: #3f4d62; }
 nav .user { color: #fff; margin-right: 8px; }
-nav button { padding: 6px 12px; }
-.stats { display: flex; gap: 16px; flex-wrap: wrap; }
-.stat { flex: 1 1 150px; background: #eef3fd; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; }
-.stat b { font-size: 28px; color: #0b5ed7; }
-.stat span { font-size: 13px; color: #555; }
-.bar { height: 14px; background: #0b5ed7; border-radius: 3px; min-width: 2px; }
-.msg.demo { background: #e7f1ff; margin: 16px 0 0; font-size: 14px; line-height: 1.6; }
-.msg.demo code { background: #fff; padding: 1px 6px; border-radius: 3px; }
+
+main { max-width: 900px; margin: 20px auto; padding: 0 16px; }
+.card { border: 1px solid #d5d5d5; padding: 16px; margin-bottom: 20px; }
+h2 { margin: 0 0 12px; font-size: 18px; font-weight: bold; }
+
+form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+label { display: flex; flex-direction: column; font-size: 13px; gap: 3px; }
+input, select, textarea { padding: 6px; border: 1px solid #aaa; font-size: 14px; font-family: inherit; }
+button { padding: 7px 14px; background: #2f3b4c; color: #fff; border: 0; cursor: pointer; font-size: 14px; }
+button:disabled { background: #aaa; cursor: not-allowed; }
+button.secondary { background: #6b7280; }
+nav button { padding: 5px 10px; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { text-align: left; padding: 6px 8px; border: 1px solid #ddd; }
+th { background: #f2f2f2; }
+
+.msg { padding: 8px 10px; margin-bottom: 12px; border: 1px solid; }
+.msg.ok { background: #eaf6ec; border-color: #9fd0a8; }
+.msg.err { background: #fbeaea; border-color: #e0a3a3; }
+.msg.demo { background: #f5f5f5; border-color: #ddd; margin: 14px 0 0; line-height: 1.6; }
+.msg.demo code { background: #fff; border: 1px solid #ddd; padding: 0 4px; }
+
+.badge { font-size: 12px; padding: 1px 6px; border: 1px solid #bbb; }
+.badge.BOOKED { background: #fff8e1; }
+.badge.COMPLETED { background: #eaf6ec; }
+.muted { color: #777; }
+
+.stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.stat { flex: 1 1 140px; border: 1px solid #ddd; padding: 10px; display: flex; flex-direction: column; }
+.stat b { font-size: 22px; }
+.stat span { font-size: 12px; color: #555; }
+.bar { height: 10px; background: #2f3b4c; min-width: 2px; }
