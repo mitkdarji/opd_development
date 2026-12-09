@@ -17,6 +17,12 @@ import { errMsg } from '../services/api.service';
         <label>Password <input name="p" type="password" [(ngModel)]="password" required autocomplete="current-password"></label>
         <button [disabled]="f.invalid">Sign in</button>
       </form>
+      <div class="msg demo">
+        <b>Demo login (for testing)</b><br>
+        Username: <code>admin</code><br>
+        Password: <code>admin123</code><br>
+        <button type="button" class="secondary" style="margin-top:8px" (click)="fillDemo()">Fill demo credentials</button>
+      </div>
     </div>
   `
 })
@@ -26,6 +32,12 @@ export class LoginComponent {
   err = '';
 
   constructor(private auth: AuthService, private router: Router) {}
+
+  fillDemo() {
+    this.username = 'admin';
+    this.password = 'admin123';
+    this.err = '';
+  }
 
   submit() {
     this.auth.login(this.username, this.password).subscribe({
