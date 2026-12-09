@@ -6,3 +6,9 @@ export interface Appointment {
 export interface Consultation {
   id: number; appointment: Appointment; bloodPressure: string; temperature: number; notes: string; completedAt: string;
 }
+
+export interface ReportSummary {
+  totalPatients: number; totalAppointments: number; appointmentsToday: number; completedToday: number;
+  doctorWorkload: { doctor: string; total: number; completed: number }[];
+  last7Days: { date: string; appointments: number }[];
+}

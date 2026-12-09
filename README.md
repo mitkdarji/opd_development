@@ -10,6 +10,8 @@ A small, demo-ready Outpatient Department (OPD) module built as a Java Developer
 - **Patient registration** – add patients (name, gender, age, phone), list them, and search by name or phone.
 - **Appointment booking** – book a patient with a doctor for a date/time and view today's appointments.
 - **Doctor consultation** – record vitals (blood pressure, temperature) and notes, mark the consultation complete, and view a patient's completed consultations.
+- **Basic login** (optional item) – username/password sign-in; all APIs except login need a token. No roles/RBAC.
+- **Sample reports** (optional item) – totals, today's appointments, doctor workload and a 7-day appointment chart.
 
 | Layer | Technology |
 |---|---|
@@ -17,7 +19,7 @@ A small, demo-ready Outpatient Department (OPD) module built as a Java Developer
 | Database | MySQL |
 | Frontend | Angular 18 (standalone components, routing, HttpClient) |
 
-Out of scope (optional in the brief): login/RBAC and reports.
+Out of scope: full role-based access control (RBAC).
 
 ## MySQL setup (one time)
 
@@ -47,12 +49,17 @@ npm start                                                     # http://localhost
 ```
 
 DB settings are in `backend/src/main/resources/application.properties` (env vars `DB_URL`, `DB_USER`, `DB_PASSWORD`).
-Three doctors are seeded on first start.
+Three doctors and a demo login are seeded on first start.
+
+**Demo login:** username `admin`, password `admin123` (override with env vars `APP_USER` / `APP_PASSWORD` before the first start; the password is stored BCrypt-hashed).
 
 ## REST APIs
 
 | Method | URL | Purpose |
 |---|---|---|
+| POST | `/api/auth/login` | Login → `{token, username}` (all other APIs need `Authorization: Bearer <token>`) |
+| POST | `/api/auth/logout` | Invalidate the token |
+| GET | `/api/reports/summary` | Totals, today's counts, doctor workload, last 7 days |
 | POST | `/api/patients` | Register patient (name, gender, age, phone) |
 | GET | `/api/patients?q=` | List patients; `q` searches name or phone |
 | GET | `/api/doctors` | Doctors for the booking dropdown |
@@ -77,5 +84,10 @@ Three doctors are seeded on first start.
 - `CorsConfig` allows the Angular dev server (`localhost:4200`).
 - Angular: one `ApiService` wraps all HTTP calls; three standalone page components under `src/app/pages`, routed in `app.routes.ts`.
 
-## Not done (optional items)
-Login and reports were left out to keep the scope to the required 3 screens.
+## Login & reports (optional items)
+
+- `AuthService` checks the BCrypt-hashed password and issues a random token kept in memory (cleared when the backend restarts).
+- `AuthInterceptor` (Spring `HandlerInterceptor`) rejects `/api/**` calls without a valid token with 401. In Angular, `authInterceptor` attaches the token and redirects to `/login` on 401; `authGuard` protects the routes.
+- `ReportService` builds the summary from simple count / group-by queries; the Reports screen renders it.
+
+Kept deliberately simple: no roles, no token expiry, tokens are lost on restart.

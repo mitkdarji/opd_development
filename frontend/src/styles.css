@@ -22,3 +22,10 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e3e3e3; }
 .badge.BOOKED { background: #fff3cd; }
 .badge.COMPLETED { background: #d1e7dd; }
 .muted { color: #777; }
+nav .user { color: #fff; margin-right: 8px; }
+nav button { padding: 6px 12px; }
+.stats { display: flex; gap: 16px; flex-wrap: wrap; }
+.stat { flex: 1 1 150px; background: #eef3fd; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; }
+.stat b { font-size: 28px; color: #0b5ed7; }
+.stat span { font-size: 13px; color: #555; }
+.bar { height: 14px; background: #0b5ed7; border-radius: 3px; min-width: 2px; }

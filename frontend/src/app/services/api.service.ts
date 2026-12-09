@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { Appointment, Consultation, Doctor, Patient } from '../models/models';
+import { Appointment, Consultation, Doctor, Patient, ReportSummary } from '../models/models';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
@@ -24,6 +24,7 @@ export class ApiService {
   completeConsultation(body: { appointmentId: number; bloodPressure: string; temperature: number | null; notes: string }): Observable<Consultation> {
     return this.http.post<Consultation>(`${this.base}/consultations`, body);
   }
+  reportSummary(): Observable<ReportSummary> { return this.http.get<ReportSummary>(`${this.base}/reports/summary`); }
   patientConsultations(patientId: number): Observable<Consultation[]> {
     return this.http.get<Consultation[]>(`${this.base}/consultations/patient/${patientId}`);
   }
